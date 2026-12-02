@@ -48,7 +48,6 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'dev',     path: 'developpement/api-dashboard/', name: 'API Dashboard',          desc: 'Météo, crypto, NASA, ISS en temps réel' },
     { cat: 'educ',    path: 'education/tableau-periodique/',name: 'Tableau Périodique',     desc: '118 éléments interactifs' },
     { cat: 'educ',    path: 'education/revision/',          name: 'Révision Lycée',         desc: 'Fiches, quiz & flashcards' },
-    { cat: 'outils',  path: 'outils/univers/',             name: 'Univers',                desc: 'Dragon et One Piece' },
     { cat: 'outils',  path: 'outils/tier-list/',      name: 'Tier List Maker',        desc: 'Classement drag-and-drop' },
     { cat: 'outils',  path: 'outils/banc-essai-moteur/',   name: "Banc d'essai moteur",          desc: "Banc d'essai moteur, boîte et pédales" },
     { cat: 'loisirs', path: 'loisirs/drift-king/', mini: true, name: 'Face B',             desc: 'Drift sur une route de montagne' },
@@ -75,7 +74,6 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'outils',  path: 'outils/sport-live/',     name: 'Sport Live',            desc: 'Scores en direct, compos, stats et simulation 3D' },
     { cat: 'outils',  path: 'outils/music-player/',   name: 'Music Player',           desc: 'Lecteur audio & playlists' },
     { cat: 'outils',  path: 'outils/pokedex/',             name: 'Pokédex Complet',        desc: '1025 Pokémon' },
-    { cat: 'outils',  path: 'outils/chambre-3d/', name: 'Ma chambre 3D',       desc: 'Chambre aux cotes réelles, meubles déplaçables' },
   ];
 
   const RECENT_KEY = 'mesprojets:recent';
