@@ -71,7 +71,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       max-width: 1200px;
       margin: 0 auto;
@@ -601,6 +601,15 @@
         <span class="status-badge done">Terminé</span>
         <span class="tag">JS + WebGL</span>
       </a>
+      <a class="project-item" href="https://yoannservices.github.io/centre-tir/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Secteur 7</strong>
+          <span>FPS d’entraînement : stand de tir, match et vagues contre des robots (4 niveaux), parcours avec courses murales, sauts muraux, glissade et élan, 6 armes + couteau et grenades (Three.js)</span>
+        </div>
+        <span class="status-badge wip">En cours</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
       <a class="project-item" href="https://yoannservices.github.io/deneigeur/" data-tags="JS" data-status="done">
         <div class="dot"></div>
         <div class="project-info">
@@ -792,7 +801,7 @@
 
   function updateCounter(){
     const visible = [...items].filter(i => !i.hidden).length;
-    counter.textContent = visible + ' projet' + (visible > 1 ? 's' : '') + ' · ' + categories.length + ' catégories';
+    counter.textContent = visible + ' projet' + (visible > 1 ? 's' : '') + ' · ' + [...categories].filter(c => !c.hidden).length + ' catégories';
   }
 
   function applyFilters(){
@@ -835,7 +844,7 @@
       applyFilters();
     });
   });
-  updateCounter();
+  applyFilters(); // masque dès le chargement les catégories sans projet
 
   // Projets récemment ouverts (enregistrés par assets/site.js)
   (function renderRecent(){

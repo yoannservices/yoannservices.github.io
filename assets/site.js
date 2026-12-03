@@ -61,6 +61,7 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'loisirs', path: 'loisirs/steep-peaks/', mini: true, name: 'Versant', desc: 'Snowboard, ski et wingsuit en monde ouvert de montagne' },
     { cat: 'loisirs', path: 'loisirs/parking-master/', mini: true, name: 'Créneau', desc: '20 niveaux de stationnement serré, avec PNJ : ville, campagne, forêt et montagne' },
     { cat: 'loisirs', path: 'loisirs/crepuscule/', mini: true, name: 'Crépuscule', desc: 'Tir de précision au crépuscule : un bureau, un tableau de contrats, trois îles et une ville' },
+    { cat: 'loisirs', path: 'loisirs/centre-tir/', mini: true, name: 'Secteur 7', desc: 'FPS d’entraînement : stand de tir, match et vagues de robots, parcours avec courses murales' },
     { cat: 'loisirs', path: 'loisirs/deneigeur/', mini: true, name: 'Nuit Blanche', desc: 'Déneige un quartier de montagne la nuit : pelle, fraise et quad' },
     { cat: 'loisirs', path: 'loisirs/kukirin/', mini: true,         name: 'Dernier Colis',                desc: 'Trottinette, livraisons et quêtes' },
     { cat: 'loisirs', path: 'loisirs/trottinette-freestyle/', mini: true, name: 'Béton Brut', desc: 'Skatepark 3D : whips, barspins, flips et grinds' },
