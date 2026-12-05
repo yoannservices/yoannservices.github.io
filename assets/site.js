@@ -72,7 +72,8 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'loisirs', path: 'loisirs/signal-faible/', mini: true, name: 'Signal Faible',  desc: 'Drone FPV acro : tunnels, bando, course et suivi de voitures en drift' },
     { cat: 'loisirs', path: 'loisirs/point-de-corde/',             name: 'Point de Corde',                desc: 'Simulation de F1 : 8 circuits, 19 bots, météo, stands, radio' },
     { cat: 'loisirs', path: 'loisirs/genou-a-terre/',             name: 'Genou à Terre',                desc: 'Grand Prix moto : 8 circuits, 21 bots, inclinaison réaliste, stands, météo' },
-    { cat: 'outils',  path: 'outils/sport-live/',     name: 'Sport Live',            desc: 'Scores en direct, compos, stats et simulation 3D' },
+    { cat: 'loisirs', path: 'loisirs/duel-party/', name: 'Tête-à-tête', desc: '13 mini-duels à deux sur le même clavier (ZQSD contre flèches)' },
+    { cat: 'outils',  path: 'outils/sport-live/',    name: 'Sport Live',            desc: 'Scores en direct, compos, stats et simulation 3D' },
     { cat: 'outils',  path: 'outils/music-player/',   name: 'Music Player',           desc: 'Lecteur audio & playlists' },
     { cat: 'outils',  path: 'outils/pokedex/',             name: 'Pokédex Complet',        desc: '1025 Pokémon' },
   ];
