@@ -275,7 +275,7 @@ async function loadRandomFact() {
 
 /* ── GitHub Stats ── */
 async function loadGitHub() {
-  const username = document.getElementById('github-user')?.value?.trim() || 'slayzbs';
+  const username = document.getElementById('github-user')?.value?.trim() || 'yoannservices';
   try {
     const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`);
     if (!res.ok) throw new Error('not found');
