@@ -78,12 +78,17 @@
     }
 
     .category-group { display: contents; }
-    .featured-categories .project-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Catégories du bas : elles se partagent toute la largeur */
+    .compact-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      grid-column: 1 / -1;
+      order: 3;
     }
     .category-group[hidden] { display: none !important; }
 
+    .compact-categories .category { flex: 1 1 340px; min-width: 0; }
     .category.outils { order: 1; grid-column: 1 / -1; }
     .category.loisirs { order: 2; grid-column: 1 / -1; }
     .category.dev { order: 3; }
@@ -158,14 +163,14 @@
     }
     .project-item:hover { background: rgba(255,255,255,.05); transform: translateX(4px); }
 
-    /* Loisirs : grille de vignettes (photo du jeu lancé) */
-    .loisirs .project-list {
+    /* Toutes les catégories : grille de cartes (vignette si le projet en a une) */
+    .category .project-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
       gap: 16px;
       padding: 16px;
     }
-    .loisirs .project-item {
+    .category .project-item {
       flex-direction: column;
       align-items: stretch;
       gap: 0;
@@ -177,14 +182,14 @@
       border-radius: 10px;
       transition: border-color .2s, transform .2s, box-shadow .2s;
     }
-    .loisirs .project-item:hover {
+    .category .project-item:hover {
       background: var(--surface-2);
       transform: translateY(-3px);
       border-color: rgba(255,255,255,.15);
       box-shadow: 0 10px 28px rgba(0,0,0,.35);
     }
-    .loisirs .project-item .dot { display: none; }
-    .loisirs .project-item .thumb {
+    .category .project-item .dot { display: none; }
+    .category .project-item .thumb {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -192,15 +197,15 @@
       overflow: hidden;
       flex-shrink: 0;
     }
-    .loisirs .project-item .thumb img {
+    .category .project-item .thumb img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .loisirs .project-item .project-info { padding: 10px 12px 2px; }
-    .loisirs .project-item .project-info span {
+    .category .project-item .project-info { padding: 10px 12px 2px; }
+    .category .project-item .project-info span {
       white-space: normal;
       overflow: visible;
       text-overflow: unset;
@@ -209,11 +214,12 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .loisirs .project-item .status-badge,
-    .loisirs .project-item .tag {
+    .category .project-item .status-badge,
+    .category .project-item .tag {
+      align-self: flex-start;
       margin: 0 0 10px 12px;
     }
-    .loisirs .project-item .tag { margin-left: 6px; }
+    .category .project-item .tag { margin-left: 6px; }
 
     .project-item .dot {
       width: 8px;
@@ -353,8 +359,7 @@
     }
     @media (max-width: 600px) {
       body { padding: 36px 16px 64px; }
-      .grid,
-      .featured-categories .project-list { grid-template-columns: minmax(0, 1fr); }
+      .grid { grid-template-columns: minmax(0, 1fr); }
     }
 
   </style>
@@ -530,40 +535,6 @@
       </a>
     </div>
   </div>
-
-  </div>
-  <div class="compact-categories category-group">
-  <!-- DEVELOPPEMENT -->
-  <div class="category dev" id="dev">
-    <div class="category-header">
-      <div class="icon">💻</div>
-      <div>
-        <h2>Développement</h2>
-        <p>Projets tech & apprentissage</p>
-      </div>
-    </div>
-    <div class="project-list">
-      <a class="project-item" href="https://yoannservices.github.io/portfolio/" data-tags="HTML JS" data-status="done">
-        <div class="dot"></div>
-        <div class="project-info">
-          <strong>Portfolio</strong>
-          <span>Portfolio interactif avec toggle 2D / 3D</span>
-        </div>
-        <span class="status-badge done">Terminé</span>
-        <span class="tag">HTML/CSS</span>
-      </a>
-      <a class="project-item" href="https://yoannservices.github.io/api-dashboard/" data-tags="JS API" data-status="done">
-        <div class="dot"></div>
-        <div class="project-info">
-          <strong>API Dashboard</strong>
-          <span>Dashboard temps réel (météo, crypto, IP, NASA, ISS…)</span>
-        </div>
-        <span class="status-badge done">Terminé</span>
-        <span class="tag">JS + APIs</span>
-      </a>
-    </div>
-  </div>
-
 
   </div>
   <div class="featured-categories category-group">
@@ -807,6 +778,37 @@
 
   </div>
   <div class="compact-categories category-group">
+  <!-- DEVELOPPEMENT -->
+  <div class="category dev" id="dev">
+    <div class="category-header">
+      <div class="icon">💻</div>
+      <div>
+        <h2>Développement</h2>
+        <p>Projets tech & apprentissage</p>
+      </div>
+    </div>
+    <div class="project-list">
+      <a class="project-item" href="https://yoannservices.github.io/portfolio/" data-tags="HTML JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Portfolio</strong>
+          <span>Portfolio interactif avec toggle 2D / 3D</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">HTML/CSS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/api-dashboard/" data-tags="JS API" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>API Dashboard</strong>
+          <span>Dashboard temps réel (météo, crypto, IP, NASA, ISS…)</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + APIs</span>
+      </a>
+    </div>
+  </div>
+
 
   <!-- ÉDUCATION -->
   <div class="category educ" id="educ">
