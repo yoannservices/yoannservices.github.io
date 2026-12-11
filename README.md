@@ -39,7 +39,7 @@ Le script `.claude/publier.py` copie ce dossier vers le dépôt `yoannservices.g
 
 ```bash
 python .claude/publier.py                          # aperçu, ne pousse rien
-python .claude/publier.py --projet loisirs/route-des-cols
+python .claude/publier.py --projet loisirs/moto-route-des-cols
 python .claude/publier.py --publier -m "Message"   # commit et push
 ```
 
