@@ -37,6 +37,7 @@ Modèles téléchargés sur [Sketchfab](https://sketchfab.com), licence **Creati
 | `hero_unit001.glb` | Hero_Unit001 (robot) | Christian Rudorff | non utilisé (aucun jeu de robots) |
 | `snowblower.glb` | [Snowblower scan MEDPOLY](https://sketchfab.com/3d-models/snowblower-scan-medpoly-9cd0755017a84d4d81cb729944f7d26c) (version GLB textures 1k) | sixonetwo (@evan4129) | simulateur-deneigement (fraise à neige ; scan d'un seul bloc, roues non séparées) |
 | `quad-raptor.glb` | [Yamaha raptor ATV](https://sketchfab.com/3d-models/yamaha-raptor-atv-b026fcf1e33244ab9a76d799d115cb00) | moto man 135 (@csharp122705) | simulateur-deneigement (quad ; 5 maillages regroupés par couleur, sans texture ; les 4 pneus sont dans un même maillage, à séparer au chargement) |
+| `corps-humain.glb` | Corps humain tiré de [MakeHuman](http://www.makehumancommunity.org/) (maillage de base et cibles, CC0), articulé et découpé en zones par `super-heros/outils/corps-glb.py` | The MakeHuman team | super-heros (héros, ennemis, passants) |
 
 ## Maître des éléments (`loisirs/maitre-des-elements/models/`, tous CC0)
 
