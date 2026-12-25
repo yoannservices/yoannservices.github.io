@@ -1,5 +1,7 @@
 # Banc d'essai moteur
 
+Version : 1.0.0 (2026-12-25)
+
 Banc d'essai moteur interactif : régime, boîte de vitesses, pédales et sons moteur.
 
 **▶ Démo en ligne : [https://yoannservices.github.io/banc-essai-moteur/](https://yoannservices.github.io/banc-essai-moteur/)**
@@ -27,7 +29,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 python -m http.server 8000
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/outils/banc-essai-moteur/).
+puis allez sur http://localhost:8000 (dans le dossier `public/web/` de Mes Projets : http://localhost:8000/outils/banc-essai-moteur/).
 
 ## Structure
 
