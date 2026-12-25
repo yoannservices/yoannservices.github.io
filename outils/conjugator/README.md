@@ -1,5 +1,7 @@
 # Conjugator
 
+Version : 1.0.0 (2026-12-25)
+
 Analyse une forme verbale française : mode, temps et personne.
 
 **▶ Démo en ligne : [https://yoannservices.github.io/conjugator/](https://yoannservices.github.io/conjugator/)**
@@ -19,7 +21,7 @@ Ce projet charge des fichiers locaux : il faut le servir (l'ouverture directe de
 python -m http.server 8000
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/outils/conjugator/).
+puis allez sur http://localhost:8000 (dans le dossier `public/web/` de Mes Projets : http://localhost:8000/outils/conjugator/).
 
 ## Structure
 
