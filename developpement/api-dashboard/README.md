@@ -1,5 +1,7 @@
 # API Dashboard
 
+Version : 1.0.0 (2026-12-25)
+
 Tableau de bord temps réel : météo, crypto, adresse IP, NASA et ISS.
 
 **▶ Démo en ligne : [https://yoannservices.github.io/api-dashboard/](https://yoannservices.github.io/api-dashboard/)**
@@ -21,7 +23,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 python -m http.server 8000
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/developpement/api-dashboard/).
+puis allez sur http://localhost:8000 (dans le dossier `public/web/` de Mes Projets : http://localhost:8000/developpement/api-dashboard/).
 
 ## Structure
 

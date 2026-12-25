@@ -1,3 +1,5 @@
+// Tout texte venu d'une API passe par esc() avant innerHTML.
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* ── API Dashboard ── */
 
 const WEATHER_ICONS = {
@@ -138,8 +140,8 @@ async function fetchCrypto() {
       const up = c.price_change_percentage_24h >= 0;
       return `<div class="crypto-row">
         <div class="crypto-left">
-          <img class="crypto-icon" src="${c.image}" alt="${c.name}" />
-          <div><div class="crypto-name">${c.name}</div><div class="crypto-symbol">${c.symbol}</div></div>
+          <img class="crypto-icon" src="${esc(c.image)}" alt="${esc(c.name)}" />
+          <div><div class="crypto-name">${esc(c.name)}</div><div class="crypto-symbol">${esc(c.symbol)}</div></div>
         </div>
         <div style="text-align:right">
           <div class="crypto-price">${c.current_price.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €</div>
@@ -185,12 +187,12 @@ async function fetchIP() {
     const res = await fetch('https://ipapi.co/json/');
     const data = await res.json();
     document.getElementById('ip-content').innerHTML = `
-      <div class="ip-addr">${data.ip}</div>
+      <div class="ip-addr">${esc(data.ip)}</div>
       <div class="ip-details">
-        <div class="ip-detail"><span class="label">Ville</span> ${data.city || '—'}</div>
-        <div class="ip-detail"><span class="label">Région</span> ${data.region || '—'}</div>
-        <div class="ip-detail"><span class="label">Pays</span> ${data.country_name || '—'}</div>
-        <div class="ip-detail"><span class="label">FAI</span> ${data.org || '—'}</div>
+        <div class="ip-detail"><span class="label">Ville</span> ${esc(data.city || '—')}</div>
+        <div class="ip-detail"><span class="label">Région</span> ${esc(data.region || '—')}</div>
+        <div class="ip-detail"><span class="label">Pays</span> ${esc(data.country_name || '—')}</div>
+        <div class="ip-detail"><span class="label">FAI</span> ${esc(data.org || '—')}</div>
       </div>
     `;
   } catch {
@@ -208,13 +210,13 @@ async function fetchNASA() {
     const isVideo = data.media_type === 'video';
     document.getElementById('nasa-content').innerHTML = `
       ${isVideo
-        ? `<iframe src="${data.url}" style="width:100%;height:280px;border-radius:12px;border:none" allowfullscreen></iframe>`
-        : `<img src="${data.url}" alt="${data.title}" style="width:100%;height:280px;object-fit:cover;border-radius:12px" />`
+        ? `<iframe src="${esc(data.url)}" style="width:100%;height:280px;border-radius:12px;border:none" allowfullscreen></iframe>`
+        : `<img src="${esc(data.url)}" alt="${esc(data.title)}" style="width:100%;height:280px;object-fit:cover;border-radius:12px" />`
       }
       <div style="margin-top:12px">
-        <strong>${data.title}</strong>
-        <p style="font-size:.85rem;color:var(--muted);margin-top:6px;line-height:1.5">${data.explanation.substring(0, 200)}…</p>
-        <small style="color:var(--muted)">${data.date}</small>
+        <strong>${esc(data.title)}</strong>
+        <p style="font-size:.85rem;color:var(--muted);margin-top:6px;line-height:1.5">${esc(data.explanation.substring(0, 200))}…</p>
+        <small style="color:var(--muted)">${esc(data.date)}</small>
       </div>
     `;
   } catch {
@@ -284,10 +286,10 @@ async function loadGitHub() {
     const repos = await reposRes.json();
     document.getElementById('github-content').innerHTML = `
       <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">
-        <img src="${u.avatar_url}" style="width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.1)" />
+        <img src="${esc(u.avatar_url)}" style="width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.1)" />
         <div>
-          <div style="font-weight:700;font-size:1.1rem">${u.name || u.login}</div>
-          <div style="font-size:.8rem;color:var(--muted)">${u.bio || ''}</div>
+          <div style="font-weight:700;font-size:1.1rem">${esc(u.name || u.login)}</div>
+          <div style="font-size:.8rem;color:var(--muted)">${esc(u.bio || '')}</div>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">
@@ -303,13 +305,13 @@ async function loadGitHub() {
       </div>
       <div style="font-size:.8rem;color:var(--muted);margin-bottom:8px">Derniers repos :</div>
       ${repos.map(r => `<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.85rem">
-        <a href="${r.html_url}" target="_blank" rel="noreferrer" style="color:var(--accent);text-decoration:none;font-weight:600">${r.name}</a>
-        ${r.language ? `<span style="margin-left:8px;font-size:.7rem;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted)">${r.language}</span>` : ''}
+        <a href="${esc(r.html_url)}" target="_blank" rel="noreferrer" style="color:var(--accent);text-decoration:none;font-weight:600">${esc(r.name)}</a>
+        ${r.language ? `<span style="margin-left:8px;font-size:.7rem;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted)">${esc(r.language)}</span>` : ''}
         <span style="float:right;color:var(--muted);font-size:.75rem">⭐ ${r.stargazers_count}</span>
       </div>`).join('')}
     `;
   } catch {
-    document.getElementById('github-content').innerHTML = `<p style="color:var(--muted);text-align:center">Utilisateur "${username}" introuvable</p>`;
+    document.getElementById('github-content').innerHTML = `<p style="color:var(--muted);text-align:center">Utilisateur "${esc(username)}" introuvable</p>`;
   }
 }
 
