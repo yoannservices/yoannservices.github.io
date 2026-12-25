@@ -1,8 +1,10 @@
 # Sport Live
 
+Version : 1.0.0 (2026-12-25)
+
 Suivi de sport en direct : scores, compos, stats, fil du match et simulation 3D des matchs de foot.
 
-**▶ Démo en ligne : [https://yoannservices.github.io/loisirs/sport-live/](https://yoannservices.github.io/loisirs/sport-live/)**
+**▶ Démo en ligne : [https://yoannservices.github.io/sport-live/](https://yoannservices.github.io/sport-live/)**
 
 ## Fonctionnalités
 
@@ -31,7 +33,7 @@ Ouvrez simplement `index.html` dans le navigateur (connexion Internet nécessair
 python -m http.server 8765
 ```
 
-puis http://localhost:8765/loisirs/sport-live/ (depuis le dossier `web/` de Mes Projets).
+puis http://localhost:8765/loisirs/sport-live/ (depuis le dossier `public/web/` de Mes Projets).
 
 ## Connexion Google
 
