@@ -78,6 +78,7 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'loisirs', path: 'loisirs/simulateur-f1/', mini: true,           name: 'Simulateur de Formule 1',                desc: 'Simulateur de course de Formule 1 contre l’ordinateur : 8 circuits, stands, météo.' },
     { cat: 'loisirs', path: 'loisirs/simulateur-motogp/', mini: true,           name: 'Simulateur de MotoGP',                desc: 'Simulateur de course de motos (type MotoGP) contre l’ordinateur.' },
     { cat: 'loisirs', path: 'loisirs/duel-a-deux/', mini: true, name: 'Duel à deux', desc: 'Mini-jeux à 2 joueurs sur le même clavier (13 duels).' },
+    { cat: 'loisirs', path: 'loisirs/quick-play/', name: 'QuickPlay', desc: '15 mini-jeux arcade : 2048, snake, tower defense, blackjack…' },
     { cat: 'outils',  path: 'outils/sport-live/',    name: 'Sport Live',            desc: 'Scores en direct, compos, stats et simulation 3D' },
     { cat: 'outils',  path: 'outils/music-player/',   name: 'Music Player',           desc: 'Lecteur audio & playlists' },
     { cat: 'outils',  path: 'outils/pokedex/',             name: 'Pokédex Complet',        desc: '1025 Pokémon' },
