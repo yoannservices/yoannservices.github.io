@@ -1,5 +1,7 @@
 # CSS Animator
 
+Version : 1.0.0 (2026-12-25)
+
 Éditeur visuel d'animations CSS `@keyframes`, avec aperçu et export du code.
 
 **▶ Démo en ligne : [https://yoannservices.github.io/css-animator/](https://yoannservices.github.io/css-animator/)**
@@ -19,7 +21,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 python -m http.server 8000
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/outils/css-animator/).
+puis allez sur http://localhost:8000 (dans le dossier `public/web/` de Mes Projets : http://localhost:8000/outils/css-animator/).
 
 ## Structure
 
