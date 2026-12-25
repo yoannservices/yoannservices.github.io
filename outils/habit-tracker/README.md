@@ -1,5 +1,7 @@
 # Habit Tracker
 
+Version : 1.0.0 (2026-12-25)
+
 Suivi d'habitudes quotidiennes avec séries, statistiques et vue mensuelle.
 
 **▶ Démo en ligne : [https://yoannservices.github.io/habit-tracker/](https://yoannservices.github.io/habit-tracker/)**
@@ -20,7 +22,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 python -m http.server 8000
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/outils/habit-tracker/).
+puis allez sur http://localhost:8000 (dans le dossier `public/web/` de Mes Projets : http://localhost:8000/outils/habit-tracker/).
 
 ## Structure
 
