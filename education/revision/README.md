@@ -1,5 +1,7 @@
 # Révision Lycée
 
+Version : 1.0.0 (2026-12-25)
+
 Fiches, quiz et flashcards de révision, de la 6e à la Première.
 
 **▶ Démo en ligne : [https://yoannservices.github.io/education/revision/](https://yoannservices.github.io/education/revision/)**
@@ -19,13 +21,13 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 python -m http.server 8000
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/education/revision/).
+puis allez sur http://localhost:8000 (dans le dossier `public/web/` de Mes Projets : http://localhost:8000/education/revision/).
 
 ## Structure
 
 - `index.html`, `style.css`, `script.js` : l'application
 - `data.js` : tout le contenu (objet `PROGRAMME` : niveaux → matières → fiches)
-- `add_bac_francais.js` : script Node.js qui ajoute les fiches du bac de français dans `data.js` (`node education/revision/add_bac_francais.js` depuis le dossier `web/`)
+- `add_bac_francais.js` : script Node.js qui ajoute les fiches du bac de français dans `data.js` (`node education/revision/add_bac_francais.js` depuis le dossier `public/web/`)
 
 ## Technologies
 
