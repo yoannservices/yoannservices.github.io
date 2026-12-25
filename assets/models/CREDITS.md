@@ -51,7 +51,7 @@ Modèles téléchargés sur [Sketchfab](https://sketchfab.com), licence **Creati
 | `limule.glb` | Snabisch (opengameart.org) |
 | `armadillo.glb` | oofoe (opengameart.org) |
 | `golem.glb`, `yeti.glb`, `mammoth.glb` | Grab3D (opengameart.org) |
-| `bear.glb` | auteur non indiqué, opengameart.org/content/white-bear-low-poly |
+| `bear.glb` | STKRudy85 (CC0), opengameart.org/content/white-bear-low-poly |
 
 ## Licence à vérifier
 
