@@ -1,5 +1,7 @@
 # Générateur de CV
 
+Version : 1.0.0 (2026-12-25)
+
 Générateur de CV avec aperçu en direct et export PDF.
 
 **▶ Démo en ligne : [https://yoannservices.github.io/generateur-cv/](https://yoannservices.github.io/generateur-cv/)**
@@ -19,7 +21,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 python -m http.server 8000
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/outils/generateur-cv/).
+puis allez sur http://localhost:8000 (dans le dossier `public/web/` de Mes Projets : http://localhost:8000/outils/generateur-cv/).
 
 ## Structure
 
