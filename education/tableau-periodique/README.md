@@ -1,5 +1,7 @@
 # Tableau Périodique
 
+Version : 1.0.0 (2026-12-25)
+
 Tableau périodique interactif des 118 éléments.
 
 **▶ Démo en ligne : [https://yoannservices.github.io/tableau-periodique/](https://yoannservices.github.io/tableau-periodique/)**
@@ -18,7 +20,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 python -m http.server 8000
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/education/tableau-periodique/).
+puis allez sur http://localhost:8000 (dans le dossier `public/web/` de Mes Projets : http://localhost:8000/education/tableau-periodique/).
 
 ## Structure
 
