@@ -12,19 +12,19 @@ Modèles téléchargés sur [Sketchfab](https://sketchfab.com), licence **Creati
 | `passenger-wagon.glb` | [Passenger wagon, low-poly model](https://sketchfab.com/3d-models/passenger-wagon-low-poly-model-31c0e3e63ae84771869c8ac7d89c9018) | Nikcore (@nikcore76) | simulateur-train (voitures Corail) |
 | `loco-sd40.glb` | [Train, Locomotive SD40-2](https://sketchfab.com/3d-models/train-locomotive-sd40-2-bdeadf60bf774adc9a39c744792c02c4) | Nikcore (@nikcore76) | simulateur-train (locomotives diesel) |
 | `tank-wagon-8axle.glb` | [Cistern, eight-axle oil tank](https://sketchfab.com/3d-models/cistern-eight-axle-oil-tank-393f650bd76d4f269126571c42560730) | Nikcore (@nikcore76) | simulateur-train (wagons-citernes) |
-| `kukirin-g25.glb` | [Kukirin G25 Pro](https://sketchfab.com/3d-models/kukirin-g25-pro-6c4ffc7a5ebf45b4a1edd23849c4633c) (photogrammétrie, un seul bloc) | Photogrammetry_Guest0 (@oskarbax) | livraison-trottinette (trottinette G6) |
+| `kukirin-g25.glb` | [Kukirin G25 Pro](https://sketchfab.com/3d-models/kukirin-g25-pro-6c4ffc7a5ebf45b4a1edd23849c4633c) (photogrammétrie, un seul bloc) | Photogrammetry_Guest0 (@oskarbax) | non utilisé |
 | `rally-peugeot-205.glb`, `rally-subaru-impreza.glb`, `rally-ford-escort.glb`, `rally-lancia-s4.glb` | 1965-2002 Rally Cars (4 voitures du pack) | DisneyCars | simulateur-rallye, ile-vehicules (Subaru) |
 | `ducati-v4r.glb` | DucatiV4R | IrfanMuaz | simulateur-moto |
 | `yamaha-r1.glb` | Yamaha R1 | ejsnowy | simulateur-moto, ile-vehicules |
 | `town-bus.glb` | Generic Town Bus | own.guest | simulateur-bus |
-| `tier-scooter.glb` | Tier scooter | Niilo Poutanen | livraison-trottinette, ile-vehicules |
+| `tier-scooter.glb` | Tier scooter | Niilo Poutanen | ile-vehicules |
 | `kick-scooter.glb` | Scooter | Deza | trottinette-freestyle |
 | `enduro-dh.glb` | Enduro bicycle DH | Res1n | vtt-descente |
 | `fpv-drone.glb` | FPV-dron_NonStop | Viktor_ | ile-vehicules, simulateur-drone-fpv |
 | `f35.glb` | Lockheed Martin F35 Lightning II | andertan | simulateur-avion-chasse, ile-vehicules |
 | `v22-osprey.glb` | Bell Boeing V-22 Osprey Military Helicopter | Muhamad Mirza Arrafi | simulateur-avion-chasse, ile-vehicules |
 | `v22-osprey-tilt.glb` | version modifiée de `v22-osprey.glb` (rotors rendus inclinables) | Muhamad Mirza Arrafi (modèle d’origine, même licence) | simulateur-avion-chasse, ile-vehicules |
-| `npc/car-*.glb` (10 voitures), `npc/veh-*.glb` (taxi, police, fourgon postal, ambulance, bus, camions) | Generic passenger car pack / Generic civil service vehicles pack, découpés un véhicule par fichier, repère redressé, textures 512 px | Comrade1280 | simulateur-bus, voiture-volante (trafic), simulateur-stationnement (voiture du joueur et voitures garées), simulateur-pompier (trafic, FPT, VSAV, ambulance du SAMU), atelier-informatique (voiture garée) |
+| `npc/car-*.glb` (10 voitures), `npc/veh-*.glb` (taxi, police, fourgon postal, ambulance, bus, camions) | Generic passenger car pack / Generic civil service vehicles pack, découpés un véhicule par fichier, repère redressé, textures 512 px | Comrade1280 | simulateur-bus, voiture-volante (trafic), simulateur-stationnement (voiture du joueur et voitures garées), simulateur-pompier (trafic, FPT, VSAV, ambulance du SAMU), atelier-informatique (voiture garée), livraison-trottinette (trafic ; `car-wagon` et `veh-postvan` repeints en véhicules de police) |
 | `skier_low_poly_character.glb` | Skier low poly character | Sweed | simulateur-ski (joueur à ski, découpé en articulations) |
 | `low_poly_snowboarder.glb` | Low Poly Snowboarder | gamedevme | simulateur-ski (joueur en snowboard, découpé en articulations) |
 | `proportional_low_poly_man__free_download.glb` | Proportional Low Poly Man | Robin Butler | simulateur-bus (piétons, voyageurs), simulateur-rallye (spectateurs), simulateur-stationnement (piétons PNJ), simulateur-pompier (victimes, équipiers habillés en pompiers) |
