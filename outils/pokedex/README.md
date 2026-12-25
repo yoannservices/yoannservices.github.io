@@ -1,5 +1,7 @@
 # Pokédex Complet
 
+Version : 1.0.0 (2026-12-25)
+
 Encyclopédie interactive des 1025 Pokémon.
 
 **▶ Démo en ligne : [https://yoannservices.github.io/outils/pokedex/](https://yoannservices.github.io/outils/pokedex/)**
@@ -19,7 +21,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 python -m http.server 8000
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/outils/pokedex/).
+puis allez sur http://localhost:8000 (dans le dossier `public/web/` de Mes Projets : http://localhost:8000/outils/pokedex/).
 
 ## Structure
 
