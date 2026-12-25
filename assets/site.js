@@ -266,6 +266,21 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     if (e.target.closest && e.target.closest('[data-quit]')) { e.preventDefault(); e.stopImmediatePropagation(); window.quitterJeu(); }
   }, true);
 
+  // Numéro de version (<meta name="version"> du projet) : jeux, sur l'écran où « Quitter » est visible ; ailleurs, toujours.
+  function showVersion() {
+    const v = (document.querySelector('meta[name="version"]') || {}).content;
+    if (!v) return;
+    const el = Object.assign(document.createElement('div'), { textContent: 'v' + v });
+    el.style.cssText = 'position:fixed;right:8px;bottom:6px;z-index:2147483647;font:14px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none';
+    document.body.append(el);
+    if (!current || !current.mini) return;
+    const home = () => [...document.querySelectorAll('[data-quit],button')].some(b => (b.hasAttribute('data-quit') || b.textContent.trim() === 'Quitter') && b.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }));
+    const maj = () => { el.hidden = !home(); };
+    maj(); setInterval(maj, 500);
+  }
+  if (document.body) showVersion();
+  else document.addEventListener('DOMContentLoaded', showVersion);
+
   if (document.body) buildBar();
   else document.addEventListener('DOMContentLoaded', buildBar);
 

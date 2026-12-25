@@ -23,6 +23,7 @@ Modèles téléchargés sur [Sketchfab](https://sketchfab.com), licence **Creati
 | `fpv-drone.glb` | FPV-dron_NonStop | Viktor_ | ile-vehicules, simulateur-drone-fpv |
 | `f35.glb` | Lockheed Martin F35 Lightning II | andertan | simulateur-avion-chasse, ile-vehicules |
 | `v22-osprey.glb` | Bell Boeing V-22 Osprey Military Helicopter | Muhamad Mirza Arrafi | simulateur-avion-chasse, ile-vehicules |
+| `v22-osprey-tilt.glb` | version modifiée de `v22-osprey.glb` (rotors rendus inclinables) | Muhamad Mirza Arrafi (modèle d’origine, même licence) | simulateur-avion-chasse, ile-vehicules |
 | `npc/car-*.glb` (10 voitures), `npc/veh-*.glb` (taxi, police, fourgon postal, ambulance, bus, camions) | Generic passenger car pack / Generic civil service vehicles pack, découpés un véhicule par fichier, repère redressé, textures 512 px | Comrade1280 | simulateur-bus, voiture-volante (trafic), simulateur-stationnement (voiture du joueur et voitures garées), simulateur-pompier (trafic, FPT, VSAV, ambulance du SAMU), atelier-informatique (voiture garée) |
 | `skier_low_poly_character.glb` | Skier low poly character | Sweed | simulateur-ski (joueur à ski, découpé en articulations) |
 | `low_poly_snowboarder.glb` | Low Poly Snowboarder | gamedevme | simulateur-ski (joueur en snowboard, découpé en articulations) |
