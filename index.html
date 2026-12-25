@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="fr" class="ui-hub">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mes Projets – Yoann</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme.css" />
+  <script src="assets/site.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Palette issue du thème commun (assets/theme.css) */
+    :root {
+      --bg:       var(--ui-bg);
+      --surface:  var(--ui-surface);
+      --surface-2:var(--ui-surface-2);
+      --border:   var(--ui-border);
+      --accent-outils:   var(--cat-outils);
+      --accent-dev:      var(--cat-dev);
+      --accent-creatif:  var(--cat-creatif);
+      --accent-loisirs:  var(--cat-loisirs);
+      --accent-prog:     var(--cat-prog);
+      --accent-model:    var(--cat-model);
+      --accent-elec:     var(--cat-elec);
+      --accent-educ:     var(--cat-educ);
+      --accent-launch:   #38bdf8;
+      --text:     var(--ui-text);
+      --muted:    var(--ui-muted);
+      --radius:   var(--ui-radius);
+    }
+
+    body {
+      font-family: var(--ui-font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 48px 24px 80px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+      animation: fadeUp .5s ease both;
+    }
+    header .ui-logo {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      gap: 4px;
+      padding: 7px;
+      margin: 0 auto 18px;
+    }
+    header .ui-logo i { border-radius: 4px; }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    header p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .category-group { display: contents; }
+    /* Catégories du bas : elles se partagent toute la largeur */
+    .compact-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      grid-column: 1 / -1;
+      order: 3;
+    }
+    .category-group[hidden] { display: none !important; }
+
+    .compact-categories .category { flex: 1 1 340px; min-width: 0; }
+    .category.outils { order: 1; grid-column: 1 / -1; }
+    .category.loisirs { order: 2; grid-column: 1 / -1; }
+    .category.dev { order: 3; }
+    .category.prog { order: 4; }
+    .category.elec { order: 5; }
+    .category.educ { order: 6; }
+    .category.creatif { order: 7; }
+    .category.model { order: 8; }
+
+    .category {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+      animation: fadeUp .5s ease both;
+    }
+    .category:hover {
+      border-color: rgba(255,255,255,.12);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.3);
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .category-header .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .category-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .category-header p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .outils   .icon { background: rgba(59,130,246,.15); }
+    .dev      .icon { background: rgba(168,85,247,.15); }
+    .creatif  .icon { background: rgba(249,115,22,.15); }
+    .loisirs  .icon { background: rgba(34,197,94,.15);  }
+    .prog     .icon { background: rgba(6,182,212,.15);  }
+    .model    .icon { background: rgba(236,72,153,.15); }
+    .elec     .icon { background: rgba(234,179,8,.15);  }
+    .educ     .icon { background: rgba(16,185,129,.15); }
+
+    .project-list { padding: 12px 0; }
+
+    .project-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background .15s, transform .15s;
+      border-radius: 8px;
+      margin: 2px 8px;
+    }
+    .project-item:hover { background: rgba(255,255,255,.05); transform: translateX(4px); }
+
+    /* Toutes les catégories : grille de cartes (vignette si le projet en a une) */
+    .category .project-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+      gap: 16px;
+      padding: 16px;
+    }
+    .category .project-item {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .category .project-item:hover {
+      background: var(--surface-2);
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,.15);
+      box-shadow: 0 10px 28px rgba(0,0,0,.35);
+    }
+    .category .project-item .dot { display: none; }
+    .category .project-item .thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .category .project-item .thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .category .project-item .project-info { padding: 10px 12px 2px; }
+    .category .project-item .project-info span {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .category .project-item .status-badge,
+    .category .project-item .tag {
+      align-self: flex-start;
+      margin: 0 0 10px 12px;
+    }
+    .category .project-item .tag { margin-left: 6px; }
+
+    .project-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .outils  .dot { background: var(--accent-outils); }
+    .dev     .dot { background: var(--accent-dev); }
+    .creatif .dot { background: var(--accent-creatif); }
+    .loisirs .dot { background: var(--accent-loisirs); }
+    .prog    .dot { background: var(--accent-prog); }
+    .model   .dot { background: var(--accent-model); }
+    .elec    .dot { background: var(--accent-elec); }
+    .educ    .dot { background: var(--accent-educ); }
+
+    .project-info { flex: 1; min-width: 0; }
+    .project-info strong { display: block; font-size: 0.9rem; font-weight: 600; }
+    .project-info span   { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .tag {
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(255,255,255,.07);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 64px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* // Search & Filters // */
+    .controls {
+      max-width: 1200px;
+      margin: 0 auto 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .search-bar {
+      position: relative;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-bar input:focus { border-color: #3b82f6; }
+    .search-bar input::placeholder { color: var(--muted); }
+    .search-bar::before {
+      content: '🔍';
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .filter-btn:hover { border-color: #3b82f6; color: var(--text); }
+    .filter-btn.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    .status-badge {
+      font-size: 0.58rem;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      white-space: nowrap;
+    }
+    .status-badge.done { background: rgba(34,197,94,.15); color: #4ade80; }
+    .status-badge.wip  { background: rgba(251,191,36,.15); color: #fbbf24; }
+    .status-badge.idea { background: rgba(148,163,184,.15); color: #94a3b8; }
+    .recent-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .recent-row[hidden] { display: none; }
+    .recent-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .recent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: border-color .2s, transform .2s;
+    }
+    .recent-chip:hover { border-color: var(--chip, #3b82f6); transform: translateY(-1px); }
+    .recent-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--chip); }
+    .project-item[hidden] { display: none !important; }
+    .category[hidden] { display: none !important; }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      body { padding: 36px 16px 64px; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="ui-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <h1>Mes Projets</h1>
+  <p id="project-counter">Projets actifs</p>
+</header>
+
+<!-- // Search & Filters // -->
+<div class="controls">
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Rechercher un projet, une techno, un mot-clé…" autocomplete="off" />
+  </div>
+  <div class="recent-row" id="recent-row" hidden>
+    <span class="recent-label">Récemment ouverts</span>
+  </div>
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all">Tous</button>
+    <button class="filter-btn" data-filter="JS">JavaScript</button>
+    <button class="filter-btn" data-filter="Node">Node.js</button>
+    <button class="filter-btn" data-filter="React">React</button>
+    <button class="filter-btn" data-filter="HTML">HTML/CSS</button>
+    <button class="filter-btn" data-filter="Tailwind">Tailwind</button>
+    <button class="filter-btn" data-filter="API">APIs</button>
+    <button class="filter-btn" data-filter="MediaPipe">MediaPipe</button>
+    <button class="filter-btn" data-filter="done">✅ Terminé</button>
+    <button class="filter-btn" data-filter="wip">🟡 En cours</button>
+  </div>
+</div>
+
+<div class="grid">
+
+  <div class="featured-categories category-group">
+  <!-- OUTILS -->
+  <div class="category outils" id="outils">
+    <div class="category-header">
+      <div class="icon">🛠️</div>
+      <div>
+        <h2>Outils</h2>
+        <p>Outils et organisation</p>
+      </div>
+    </div>
+    <div class="project-list">
+      <a class="project-item" href="https://yoannservices.github.io/agenda/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Agenda Semaine A/B</strong>
+          <span>Planning interactif semaines alternées</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/pc-builder/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>PC Builder Pro</strong>
+          <span>Configurateur intelligent avec profils, budget auto & benchmarks</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/conjugator/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Conjugator</strong>
+          <span>Analyseur de formes verbales françaises</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/generateur-cv/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Générateur de CV</strong>
+          <span>Formulaire live – export PDF professionnel</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+
+      <a class="project-item" href="https://yoannservices.github.io/unit-converter/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Unit Converter</strong>
+          <span>Convertisseur universel d'unités (8 catégories)</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/lieux-proches/" data-tags="HTML JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Lieux Proches</strong>
+          <span>App de découverte de lieux avec carte & favoris</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">HTML/CSS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/game-tools-lab/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Game Tools Lab</strong>
+          <span>Suite multi-outils gaming (tests, clickers, calculateurs)</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/css-animator/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>CSS Animator</strong>
+          <span>Éditeur visuel de @keyframes avec préréglages, prévisualisation & export CSS</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/habit-tracker/" data-tags="JS React" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Habit Tracker</strong>
+          <span>Suivi d'habitudes quotidiennes – graphiques Chart.js, streaks & vue mensuelle</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + React</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/tier-list/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Tier List Maker</strong>
+          <span>Classement drag-and-drop S/A/B/C/D/F avec import image &amp; export PNG</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>      <a class="project-item" href="https://yoannservices.github.io/music-player/" data-tags="JS API" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Music Player</strong>
+          <span>Lecteur audio avec visualisation &amp; playlists</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + Web Audio</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/sport-live/" data-tags="JS API" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Sport Live</strong>
+          <span>Scores en direct, compos, stats et simulation 3D : foot, tennis, cyclisme, NFL, basket, F1, rugby…</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + API + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/banc-essai-moteur/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Banc d'essai moteur</strong>
+          <span>Simulateur automobile avec moteur, boîte et pédales interactives</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/pokedex/" data-tags="JS API" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Pokédex Complet</strong>
+          <span>1025 Pokémon avec stats, filtres & évolutions</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + PokéAPI</span>
+      </a>
+    </div>
+  </div>
+
+  </div>
+  <div class="featured-categories category-group">
+  <!-- LOISIRS -->
+  <div class="category loisirs" id="loisirs">
+    <div class="category-header">
+      <div class="icon">🎮</div>
+      <div>
+        <h2>Loisirs</h2>
+        <p>Jeux, collections et univers</p>
+      </div>
+    </div>
+    <div class="project-list">
+      <a class="project-item" href="https://yoannservices.github.io/drift-montagne/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/drift-montagne.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Drift en montagne</strong>
+          <span>Jeu de drift en voiture sur une route de montagne.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/drift-zen/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/drift-zen.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Drift Zen</strong>
+          <span>Jeu de drift : marquer un maximum de points en 2 minutes sur une plateforme à obstacles.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-avion-chasse/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-avion-chasse.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur d'avion de chasse</strong>
+          <span>Simulateur de vol : avion de chasse F-35B et avion à hélices basculantes, vol libre.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-moto/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-moto.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de moto</strong>
+          <span>Simulateur de moto sur route de montagne et route ouverte.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/ile-vehicules/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/ile-vehicules.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Île aux véhicules</strong>
+          <span>Monde ouvert : conduis voitures, motos et trottinettes ou pilote avions, hélicoptères et drone sur une île.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-ski/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-ski.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de ski</strong>
+          <span>Jeu de glisse en montagne : ski, snowboard et wingsuit en monde ouvert.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-stationnement/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-stationnement.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de stationnement</strong>
+          <span>Jeu de stationnement : gare ta voiture dans 20 niveaux serrés.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-sniper/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-sniper.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de sniper</strong>
+          <span>Jeu de sniper : tir de précision à longue distance sur des cibles et des robots.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/maitre-des-elements/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/maitre-des-elements.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Maître des éléments</strong>
+          <span>Un monde ouvert : maîtrise le feu, l’eau, la terre, le vent, la foudre et la glace, fusionne-les en 54 sorts qui changent le décor, et découvre ce que cache la rivière.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/atelier-informatique/" data-tags="JS" data-status="wip">
+        <div class="thumb"><img class="cover" src="assets/covers/atelier-informatique.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Atelier informatique</strong>
+          <span>Tiens ta boutique de réparation en 3D : écoute les clients, prends leurs téléphones, tablettes et ordinateurs, trouve la panne et répare-les à l’établi.</span>
+        </div>
+        <span class="status-badge wip">En cours</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/montage-moteur/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/montage-moteur.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Montage de moteur</strong>
+          <span>Jeu de mécanique : monte un moteur pièce par pièce puis fais-le tourner au banc.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/moteur-en-coupe/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/moteur-en-coupe.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Moteur en coupe</strong>
+          <span>Onze moteurs à débloquer, trente-quatre pièces à régler : injection, carburant, radiateur, turbo. Pousse jusqu’à la casse.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/secteur-entrainement/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/tir-robots.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Secteur d’entraînement</strong>
+          <span>Jeu de tir à la première personne (FPS) contre des robots, avec stand de tir et parcours.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/super-heros/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/super-heros.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Super-héros</strong>
+          <span>Jeu de super-héros dans une grande ville de nuit : voler, se balancer, arrêter les criminels.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-deneigement/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-deneigement.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de déneigement</strong>
+          <span>Jeu de déneigement la nuit : pelle, fraise à neige et quad.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/voiture-volante/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/voiture-volante.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Voiture volante</strong>
+          <span>Simulateur de voiture futuriste en ville : elle roule sur les murs et les plafonds, et vole.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-train/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-train.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de train</strong>
+          <span>Simulateur de train en France : compose ton train, conduis-le de gare en gare avec la signalisation.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-drone-fpv/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-drone-fpv.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de drone FPV</strong>
+          <span>Simulateur de drone FPV (vue depuis le drone) : acrobaties, course et poursuite de voitures.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-bus/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-bus.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de bus</strong>
+          <span>Simulateur de bus en ville : lignes, horaires, passagers et gestion de la compagnie.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-chantier/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-chantier.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur d'engins de chantier</strong>
+          <span>Simulateur de carrière : pelleteuse, chargeuse, camion-benne, bulldozer et explosifs.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-pompier/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-pompier.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de pompier</strong>
+          <span>Simulateur de pompier : partir en camion et éteindre l’incendie d’une maison.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/livraison-trottinette/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/livraison-trottinette.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Livraison à trottinette</strong>
+          <span>Jeu de livraison de colis en deux-roues électrique, avec quêtes et garage.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/trottinette-freestyle/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/trottinette-freestyle.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Trottinette freestyle</strong>
+          <span>Jeu de trottinette freestyle en skatepark : figures et combos.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/vtt-descente/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/vtt-descente.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>VTT de descente</strong>
+          <span>Jeu de VTT en descente de montagne, avec figures et boutique.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-rallye/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-rallye.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de rallye</strong>
+          <span>Jeu de rallye en voiture avec copilote, météo, dégâts et championnat.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-f1/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-f1.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de Formule 1</strong>
+          <span>Simulateur de course de Formule 1 contre l’ordinateur : 8 circuits, stands, météo.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/simulateur-motogp/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/simulateur-motogp.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Simulateur de MotoGP</strong>
+          <span>Simulateur de course de motos (type MotoGP) contre l’ordinateur.</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + WebGL</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/duel-a-deux/" data-tags="JS" data-status="done">
+        <div class="thumb"><img class="cover" src="assets/covers/duel-a-deux.jpg" alt="" loading="lazy"></div><div class="dot"></div>
+        <div class="project-info">
+          <strong>Duel à deux</strong>
+          <span>Mini-jeux à 2 joueurs sur le même clavier (13 duels).</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+    </div>
+  </div>
+
+  </div>
+  <div class="compact-categories category-group">
+  <!-- DEVELOPPEMENT -->
+  <div class="category dev" id="dev">
+    <div class="category-header">
+      <div class="icon">💻</div>
+      <div>
+        <h2>Développement</h2>
+        <p>Projets tech & apprentissage</p>
+      </div>
+    </div>
+    <div class="project-list">
+      <a class="project-item" href="https://yoannservices.github.io/portfolio/" data-tags="HTML JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Portfolio</strong>
+          <span>Portfolio interactif avec toggle 2D / 3D</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">HTML/CSS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/api-dashboard/" data-tags="JS API" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>API Dashboard</strong>
+          <span>Dashboard temps réel (météo, crypto, IP, NASA, ISS…)</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS + APIs</span>
+      </a>
+    </div>
+  </div>
+
+
+  <!-- ÉDUCATION -->
+  <div class="category educ" id="educ">
+    <div class="category-header">
+      <div class="icon">📚</div>
+      <div>
+        <h2>Éducation</h2>
+        <p>Révision & apprentissage interactif</p>
+      </div>
+    </div>
+    <div class="project-list">
+      <a class="project-item" href="https://yoannservices.github.io/tableau-periodique/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Tableau Périodique</strong>
+          <span>118 éléments interactifs avec 3 modes de coloration & fiches</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+      <a class="project-item" href="https://yoannservices.github.io/revision/" data-tags="JS" data-status="done">
+        <div class="dot"></div>
+        <div class="project-info">
+          <strong>Révision Lycée – Seconde & Première</strong>
+          <span>Fiches, quiz & flashcards – toutes matières de Seconde à Première</span>
+        </div>
+        <span class="status-badge done">Terminé</span>
+        <span class="tag">JS</span>
+      </a>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>Yoann · 2026</p>
+</footer>
+
+<script>
+(function(){
+  const search = document.getElementById('search-input');
+  const btns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.project-item');
+  const categories = document.querySelectorAll('.category');
+  const categoryGroups = document.querySelectorAll('.category-group');
+  const counter = document.getElementById('project-counter');
+  let activeFilter = 'all';
+
+  function escapeHtml(value){
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function updateCounter(){
+    const visible = [...items].filter(i => !i.hidden).length;
+    counter.textContent = visible + ' projet' + (visible > 1 ? 's' : '') + ' · ' + [...categories].filter(c => !c.hidden).length + ' catégories';
+  }
+
+  function applyFilters(){
+    const q = search.value.toLowerCase().trim();
+    let visible = 0;
+    items.forEach(item => {
+      const text = item.textContent.toLowerCase();
+      const tags = (item.dataset.tags || '').toLowerCase();
+      const status = item.dataset.status || '';
+      let show = true;
+      if(q && !text.includes(q) && !tags.includes(q)) show = false;
+      if(activeFilter !== 'all'){
+        if(activeFilter === 'done' || activeFilter === 'wip'){
+          if(status !== activeFilter) show = false;
+        } else {
+          if(!tags.toLowerCase().includes(activeFilter.toLowerCase())) show = false;
+        }
+      }
+      item.hidden = !show;
+      if(show) visible++;
+    });
+    categories.forEach(cat => {
+      const hasVisible = [...cat.querySelectorAll('.project-item')].some(i => !i.hidden);
+      cat.hidden = !hasVisible;
+    });
+    categoryGroups.forEach(group => {
+      group.hidden = ![...group.querySelectorAll('.category')].some(cat => !cat.hidden);
+    });
+    updateCounter();
+  }
+
+
+
+  search.addEventListener('input', applyFilters);
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+  applyFilters(); // masque dès le chargement les catégories sans projet
+
+  // Projets récemment ouverts (enregistrés par assets/site.js)
+  (function renderRecent(){
+    const row = document.getElementById('recent-row');
+    const site = window.MesProjets;
+    if (!row || !site) return;
+    let paths = [];
+    try { paths = JSON.parse(localStorage.getItem(site.recentKey) || '[]'); } catch (e) { return; }
+    const list = paths.map(p => site.projects.find(x => x.path === p)).filter(Boolean).slice(0, 5);
+    if (!list.length) return;
+    list.forEach(p => {
+      const a = document.createElement('a');
+      a.className = 'recent-chip';
+      a.href = p.path.endsWith('.html') ? encodeURI(p.path) : p.path + 'index.html';
+      a.style.setProperty('--chip', 'var(--cat-' + p.cat + ')');
+      a.innerHTML = '<span class="dot"></span>' + escapeHtml(p.name);
+      row.appendChild(a);
+    });
+    row.hidden = false;
+  })();
+})();
+</script>
+</body>
+</html>
